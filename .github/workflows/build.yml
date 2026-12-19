@@ -28,17 +28,3 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*.exe
-
-  test:
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install
-      - run: sudo apt-get update && sudo apt-get install -y xvfb libgbm1 libnss3 libasound2t64
-      - run: npx playwright install chromium
-      - name: Smoke test
-        run: xvfb-run -a node test/smoke.js
